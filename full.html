@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>تَوَافُق — التجربة الكاملة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- ① profile (مقسّم كاتيجوري) -->
+  <section id="screen-profile" class="scroll pad">
+    <div class="topbar" style="padding-inline:0"><button class="iconbtn" id="profBack">→</button>
+      <div class="bar"><i id="profBar" style="width:0%"></i></div><span class="steplabel" id="profStep">1/4</span></div>
+    <div class="center" style="flex:none;margin:8px 0 16px">
+      <div class="hero-emoji" id="profIcon" style="width:64px;height:64px;font-size:28px">👤</div>
+      <h2 class="t display" id="profTitle" style="text-align:center;font-size:22px">معلومات أساسية</h2>
+      <p class="sub" id="profHint" style="text-align:center;font-size:13.5px;margin-top:4px"></p>
+    </div>
+    <div id="profileForm"></div>
+    <button class="btn btn-primary" id="profileNext" style="margin-top:18px" disabled>التالي</button>
+  </section>
+
+  <!-- ②/④ generic question page -->
+  <section id="screen-q" class="scroll pad hidden">
+    <div class="topbar" style="padding-inline:0">
+      <div class="bar"><i id="qbar" style="width:0%"></i></div><span class="steplabel" id="qstep">0/0</span></div>
+    <div id="qbanner"></div>
+    <h3 class="t display" id="qcat" style="font-size:18px;margin:6px 0 16px"></h3>
+    <div id="qlist"></div>
+    <button class="btn btn-primary" id="qnext" style="margin-top:8px" disabled>التالي</button>
+  </section>
+
+  <!-- ③ face prep + scanner -->
+  <section id="screen-faceprep" class="scroll pad hidden">
+    <div class="hero-emoji">🤖</div>
+    <h2 class="t display" style="text-align:center">دلوقتي تحليل وجهك</h2>
+    <p class="sub" style="text-align:center;margin-bottom:20px">الوجه بيقرا سماتك البنيوية وبيطلّع النتيجة على طول. اتبع الخطوات:</p>
+    <div class="glass pad" style="text-align:right">
+      <div class="trait"><div class="ic">📸</div><div class="meta"><h4>إضاءة قدّامك</h4></div></div>
+      <div class="trait"><div class="ic">🚫</div><div class="meta"><h4>شيل النضّارة وارفع الشعر</h4></div></div>
+      <div class="trait"><div class="ic">🔄</div><div class="meta"><h4>هتصوّر ٣ زوايا: أمامي ثم يمين ثم يسار</h4></div></div>
+    </div>
+    <button class="btn btn-primary" id="faceStart" style="margin-top:20px">فتح الكاميرا</button>
+  </section>
+
+  <section id="scan" class="scanwrap hidden">
+    <video id="vid" autoplay playsinline muted></video>
+    <div class="oval" id="oval"></div>
+    <div class="scanline"></div>
+    <div class="hud" id="hud">…</div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="scanui">
+      <div class="scanmsg" style="margin-top:auto"><h3 id="scanH">ضع وجهك في الإطار</h3><p id="scanP">…</p></div>
+      <div class="steps3" id="steps3"></div>
+      <button class="btn btn-ghost hidden" id="shotBtn" style="margin-bottom:6px">التقط يدويًا</button>
+    </div>
+    <div class="proc" id="proc"><div class="spinner"></div><h3>جاري قراءة ملامحك…</h3><p id="procP">تحليل ٤٧٨ نقطة</p></div>
+  </section>
+
+  <!-- ⑤ result -->
+  <section id="screen-result" class="scroll pad hidden">
+    <div class="center" style="flex:none;margin:8px 0 16px">
+      <div class="hero-emoji" style="width:72px;height:72px;font-size:30px">✨</div>
+      <h2 class="t display" style="text-align:center">لمحة عن شخصيتك</h2>
+      <p class="sub" style="text-align:center" id="resNote"></p>
+    </div>
+    <div id="glimpse"></div>
+    <div id="teaser" style="margin:20px 0"></div>
+    <h3 class="t display" style="font-size:18px;margin:14px 0 12px">الخدمات المتاحة</h3>
+    <div id="services"></div>
+    <a class="btn btn-ghost" href="./index.html" style="margin-top:14px">↩︎ رجوع للبداية</a>
+  </section>
+
+</div>
+
+<script type="module" src="./segment.js"></script>
+<script type="module" src="./face.js"></script>
+<script src="./data_core.js"></script>
+<script src="./data_personality.js"></script>
+<script type="module" src="./full-app.js"></script>
+</body>
+</html>

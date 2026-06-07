@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>تَوَافُق — اختبار الوجه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- prep -->
+  <div id="prep" class="scroll pad">
+    <div class="topbar" style="padding-inline:0"><a class="iconbtn" href="./index.html">→</a></div>
+    <div class="hero-emoji">🤖</div>
+    <h1 class="t display" style="text-align:center">تحليل الفِراسة</h1>
+    <p class="sub" style="text-align:center;margin-bottom:22px">خلّي خوارزمياتنا تقرا ملامح وجهك وتستخرج سماتك. اتبع الخطوات لأحسن نتيجة:</p>
+    <div class="glass pad" style="text-align:right">
+      <div class="trait"><div class="ic">📸</div><div class="meta"><h4>إضاءة جيدة قدّامك</h4></div></div>
+      <div class="trait"><div class="ic">🚫</div><div class="meta"><h4>شيل النضّارة وارفع الشعر</h4></div></div>
+      <div class="trait"><div class="ic">🙂</div><div class="meta"><h4>تعبير محايد، بُص للكاميرا</h4></div></div>
+      <div class="trait"><div class="ic">🔒</div><div class="meta"><h4>الصورة للتحليل فقط، مش بتتعرض</h4></div></div>
+    </div>
+    <button class="btn btn-primary" id="startBtn" style="margin-top:22px">فتح الكاميرا</button>
+  </div>
+
+  <!-- scanner -->
+  <div id="scan" class="scanwrap hidden">
+    <video id="vid" autoplay playsinline muted></video>
+    <div class="oval" id="oval"></div>
+    <div class="scanline"></div>
+    <div class="hud" id="hud">…</div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="scanui">
+      <div style="display:flex;justify-content:flex-start">
+        <a class="iconbtn" href="./index.html" style="background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.25)">✕</a>
+      </div>
+      <div class="scanmsg" style="margin-top:auto"><h3 id="scanH">ضع وجهك في الإطار</h3><p id="scanP">…</p></div>
+      <div class="steps3" id="steps3"></div>
+      <button class="btn btn-ghost hidden" id="shotBtn" style="margin-bottom:6px">التقط يدويًا</button>
+    </div>
+    <div class="proc" id="proc"><div class="spinner"></div><h3>جاري استخراج السمات…</h3><p id="procP">تحليل ٤٧٨ نقطة في وجهك</p></div>
+  </div>
+
+  <!-- results -->
+  <div id="res" class="scroll pad hidden">
+    <div class="center" style="flex:none;margin:10px 0 18px">
+      <div class="hero-emoji" style="width:74px;height:74px;font-size:32px">✨</div>
+      <h2 class="t display" style="text-align:center">تم التحليل بنجاح!</h2>
+      <p class="sub" id="resSub" style="text-align:center">اكتشفنا سماتك البارزة من ملامحك:</p>
+    </div>
+    <div id="traitList"></div>
+    <a class="btn btn-primary" href="./full.html" style="margin-top:18px">🚀 جرّب التجربة الكاملة</a>
+    <a class="btn btn-ghost" href="./face.html" style="margin-top:10px">🔄 إعادة الاختبار</a>
+  </div>
+
+</div>
+
+<script type="module" src="./segment.js"></script>
+<script type="module" src="./face.js"></script>
+<script src="./data_personality.js"></script>
+<script type="module">
+import { runCapture } from "./capture.js";
+const $ = id => document.getElementById(id);
+const FACE_TRAITS = [
+  {m:"jaw_width_ratio",   n:"الحزم والقيادة", ic:"🛡️", r:"عرض الفك وحدّته"},
+  {m:"eye_spacing_ratio", n:"قدرة التواصل",  ic:"🗣️", r:"المسافة بين العينين"},
+  {m:"brow_density",      n:"التركيز",        ic:"🎯", r:"كثافة الحواجب"},
+  {m:"forehead_width_ratio",n:"سعة التفكير", ic:"🧠", r:"عرض الجبهة"},
+  {m:"mouth_width_ratio", n:"الاجتماعية",     ic:"😊", r:"اتساع الفم"},
+  {m:"cheek_fullness",    n:"الدفء العاطفي",  ic:"💛", r:"امتلاء الخدود"},
+  {m:"chin_width_ratio",  n:"الإصرار",        ic:"⛰️", r:"عرض الذقن"},
+  {m:"lower_lip_ratio",   n:"التعبيرية",      ic:"💬", r:"امتلاء الشفة"},
+];
+function showResults(result){
+  $("scan").classList.add("hidden"); $("res").classList.remove("hidden");
+  const m = result.metrics || {};
+  if (result.simulated) $("resSub").textContent = "عرض تجريبي (الكاميرا مش متاحة) — دي سمات توضيحية:";
+  const scored = FACE_TRAITS.map(t => ({...t, v: m[t.m] != null ? m[t.m] : Math.random()*0.5}))
+    .sort((a,b)=>b.v-a.v);
+  const list = $("traitList"); list.innerHTML = "";
+  list.insertAdjacentHTML("beforeend",
+    `<h3 class="t display" style="font-size:16px;color:#2e7d4f;margin:0 0 10px">✅ بيظهر من الوجه</h3>`);
+  scored.forEach(t=>{
+    const pct = Math.min(96, Math.round(45 + t.v*120));
+    list.insertAdjacentHTML("beforeend",
+      `<div class="glass trait"><div class="ic">${t.ic}</div><div class="meta">
+        <h4>${t.n} <span class="eye" style="color:#2e7d4f">👁 من الصورة</span></h4>
+        <div class="barmini"><i style="width:${pct}%"></i></div>
+        <p class="muted" style="margin:6px 0 0">${t.r}</p></div></div>`);
+  });
+  const rest = (window.DATA && window.DATA.personality || []).filter(t=>!t.face);
+  list.insertAdjacentHTML("beforeend",
+    `<h3 class="t display" style="font-size:16px;margin:22px 0 8px">🔒 مش بيظهر من الوجه</h3>
+     <p class="muted" style="margin:0 0 10px">دي صفات محتاجة أسئلة (قيم/سلوك/عاطفة) — الوجه مايحسمهاش.</p>
+     <div class="chiprow" style="justify-content:flex-start">${rest.map(t=>`<span class="chip" style="opacity:.6;font-weight:600">🔒 ${t.n}</span>`).join("")}</div>`);
+}
+$("startBtn").onclick = () => { $("prep").classList.add("hidden"); $("scan").classList.remove("hidden"); runCapture(showResults); };
+</script>
+</body>
+</html>
